@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiracEDU | Öğrenci Paneli</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0b1020;color:#edf2ff;min-height:100vh}
+.sidebar{width:245px;background:#111a2e;position:fixed;inset:0 auto 0 0;padding:28px 18px;border-right:1px solid #26334c}
+.logo{font-size:25px;font-weight:800;margin-bottom:42px;color:white}
+.logo span{color:#6598ff}
+.menu-title{font-size:11px;color:#71809e;margin:22px 12px 10px;letter-spacing:1.5px}
+.nav{display:block;width:100%;padding:14px 13px;margin:5px 0;border:0;border-radius:10px;background:transparent;color:#aab8d2;text-align:left;font-size:14px;cursor:pointer}
+.nav:hover,.nav.active{background:#243758;color:white}
+.main{margin-left:245px;padding:35px;max-width:1500px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px;gap:15px}
+.top h1{font-size:26px}
+.muted{color:#8e9bb5;font-size:13px;margin-top:8px}
+.profile{background:#18243a;padding:11px 17px;border-radius:12px;font-size:13px}
+.welcome{background:linear-gradient(110deg,#1d3c70,#29336d);padding:25px;border-radius:18px;margin-bottom:25px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.welcome h2{font-size:25px;margin-bottom:10px}
+.welcome p{color:#d0ddfa;font-size:14px}
+.welcome img{width:220px;height:160px;object-fit:cover;border-radius:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:25px}
+.card{background:#131e32;border:1px solid #26344c;padding:22px;border-radius:15px}
+.card small{color:#91a0bb}
+.number{font-size:28px;font-weight:bold;margin:15px 0 5px}
+.blue{color:#78a7ff}
+.green{color:#58d6a1}
+.purple{color:#bb9aff}
+.section{display:none}
+.section.active{display:block}
+.section-title{font-size:22px;margin:10px 0 20px}
+.panel{background:#131e32;border:1px solid #26344c;padding:22px;border-radius:15px;margin-bottom:18px}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #26344c;font-size:13px}
+th{color:#91a0bb}
+input,select{background:#0c1425;color:white;border:1px solid #34435d;border-radius:9px;padding:12px;width:100%;margin:7px 0 14px;outline:none}
+button.primary{background:#467cf0;color:white;border:0;padding:12px 18px;border-radius:9px;cursor:pointer;font-weight:bold}
+button.primary:hover{background:#6392ff}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.empty{color:#8795af;font-size:13px;padding:15px 0}
+.task{padding:13px;background:#1b2940;border-radius:9px;margin:9px 0;display:flex;justify-content:space-between;gap:10px}
+.task button{background:none;border:0;color:#ff8585;cursor:pointer}
+.footer{color:#667794;font-size:12px;text-align:center;margin:35px 0}
+@media(max-width:900px){
+.sidebar{width:190px}.main{margin-left:190px;padding:22px}.grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+.sidebar{position:relative;width:100%;height:auto;padding:15px}
+.logo{margin-bottom:12px}.menu-title{display:none}
+.nav{display:inline-block;width:auto;padding:10px;font-size:12px}
+.main{margin:0;padding:17px}.grid{grid-template-columns:repeat(2,1fr)}
+.formgrid{grid-template-columns:1fr}.top h1{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo">Mirac<span>EDU.</span></div>
+  <div class="menu-title">ANA MENÜ</div>
+  <button class="nav active" onclick="showPage('home',this)">⌂ &nbsp; Ana Sayfa</button>
+  <button class="nav" onclick="showPage('schedule',this)">▦ &nbsp; Ders Programı</button>
+  <button class="nav" onclick="showPage('questions',this)">▤ &nbsp; Soru Çizelgesi</button>
+  <button class="nav" onclick="showPage('goals',this)">◎ &nbsp; Hedeflerim</button>
+  <button class="nav" onclick="showPage('stats',this)">▥ &nbsp; İstatistikler</button>
+  <div class="menu-title">HESAP</div>
+  <button class="nav" onclick="alert('Üyelik sistemi sonraki aşamada eklenecek!')">♙ &nbsp; Profilim</button>
+</aside>
+
+<main class="main">
+  <header class="top">
+    <div>
+      <h1 id="pageTitle">Ana Sayfa</h1>
+      <p class="muted">Çalışmalarını planla, hedeflerine ulaş.</p>
+    </div>
+    <div class="profile">🎓 Öğrenci Paneli</div>
+  </header>
+
+  <section id="home" class="section active">
+  <div class="welcome">
+  <div class="welcome-text">
+    <h2>MiracEDU'ya Hoş Geldin! 👋</h2>
+    <p>Bugün kendin için güzel bir başlangıç yap. Küçük adımlar büyük başarılar getirir.</p>
+  </div>
+  <img src="ders-calisirken.png" alt="Ders çalışırken">
+</div>
+<div class="panel">
+  <h3>🎯 Bugünkü Çalışma Hedefim</h3>
+  <p>Bugün kendim için bir adım daha ileri!</p>
+  <input type="text" placeholder="Bugünkü hedefini yaz...">
+<label>
+  <input type="checkbox" id="hedefTamam">
+  Hedefimi tamamladım! 🎉
+</label>
+</div>
+    <div class="grid">
+      <div class="card"><small>Toplam Çözülen Soru</small><div class="number blue" id="total">0</div><small>Şimdiye kadar</small></div>
+      <div class="card"><small>Doğru Sayısı</small><div class="number green" id="correct">0</div><small>Toplam doğru</small></div>
+      <div class="card"><small>Yanlış Sayısı</small><div class="number purple" id="wrong">0</div><small>Toplam yanlış</small></div>
+      <div class="card"><small>Günlük Hedef</small><div class="number" id="goalCount">50</div><small>Soru</small></div>
+    </div>
+    <div class="panel">
+      <h3>📌 Son Çalışmalarım</h3>
+      <div id="recent" class="empty">Henüz çalışma kaydı yok. İlk kaydını soru çizelgesinden ekleyebilirsin.</div>
+    </div>
+  </section>
+<section id="schedule" class="section">
+  <h2 class="section-title">📅 Haftalık Ders Programım</h2>
+  <div class="panel">
+<h3>📚 Yeni Ders Ekle</h3>
+<p class="muted">Haftalık çalışma programını buradan oluştur.</p>
+    <div class="formgrid">
+      <div>
+        <label>Gün</label>
+        <select id="day">
+          <option>Pazartesi</option>
+          <option>Salı</option>
+          <option>Çarşamba</option>
+          <option>Perşembe</option>
+          <option>Cuma</option>
+          <option>Cumartesi</option>
+          <option>Pazar</option>
+        </select>
+      </div>
+      <div>
+        <label>Ders</label>
+        <input id="lesson" placeholder="Örn. Matematik">
+      </div>
+      <div>
+        <label>Saat</label>
+        <input id="hour" type="time">
+      </div>
+      <div>
+        <label>Konu</label>
+        <input id="topic" placeholder="Örn. Fonksiyonlar">
+      </div>
+    </div>
+   <button class="primary" onclick="addSchedule()">➕ Programa Ekle</button>
+  </div>
+  <div class="panel">
+    <h3>🗓️ Haftalık Derslerim</h3>
+    <div id="scheduleList"></div>
+  </div>
+</section>
+
+  
+  <section id="questions" class="section">
+<h2 class="section-title">📊 Soru Çözüm Takibim</h2>
+    <div class="panel">
+      <p class="muted">Çözdüğün soruları buraya kaydet.</p>
+      <div class="formgrid">
+        <div><label>Ders</label><select id="qLesson"><option>Matematik</option><option>Fizik</option><option>Kimya</option><option>Biyoloji</option><option>Türk Dili ve Edebiyatı</option><option>Tarih</option><option>Coğrafya</option><option>İngilizce</option></select></div>
+        <div><label>Konu</label><input id="qTopic" placeholder="Örn. Polinomlar"></div>
+        <div><label>Çözülen soru</label><input id="qTotal" type="number" min="0" placeholder="Örn. 40"></div>
+        <div><label>Doğru sayısı</label><input id="qCorrect" type="number" min="0" placeholder="Örn. 30"></div>
+        <div><label>Yanlış sayısı</label><input id="qWrong" type="number" min="0" placeholder="Örn. 7"></div>
+      </div>
+      <button class="primary" onclick="addQuestion()">+ Çalışmayı Kaydet</button>
+    </div>
+    <div class="panel">
+      <h3>Çalışma Geçmişim</h3>
+      <div id="questionList" class="empty">Henüz kayıt bulunmuyor.</div>
+    </div>
+  </section>
+
+  <section id="goals" class="section">
+    <h2 class="section-title">🎯 Günlük Hedeflerim</h2>
+    <div class="panel">
+      <label>Günlük soru hedefim</label>
+      <input id="goalInput" type="number" min="1" value="50">
+      <button class="primary" onclick="saveGoal()">Hedefimi Kaydet</button>
+    </div>
+  </section>
+
+  <section id="stats" class="section">
+    <h2 class="section-title">📊 İstatistiklerim</h2>
+    <div class="grid">
+      <div class="card"><small>Toplam Soru</small><div class="number blue" id="statTotal">0</div></div>
+      <div class="card"><small>Doğru</small><div class="number green" id="statCorrect">0</div></div>
+      <div class="card"><small>Yanlış</small><div class="number purple" id="statWrong">0</div></div>
+      <div class="card"><small>Başarı Oranı</small><div class="number" id="rate">%0</div></div>
+    </div>
+    <div class="panel"><h3>Ders bazında soru takibi</h3><div id="subjectStats" class="empty">İstatistikler için önce soru kaydet.</div></div>
+  </section>
+
+  <div class="footer">© 2026 MiracEDU · Eğitimde yeni bir başlangıç.</div>
+</main>
+
+<script>
+const getData=(key,def)=>JSON.parse(localStorage.getItem(key)||JSON.stringify(def));
+let questions=getData('me_questions',[]);
+let schedules=getData('me_schedules',[]);
+let goal=getData('me_goal',50);
+
+function save(key,value){localStorage.setItem(key,JSON.stringify(value))}
+function showPage(id,btn){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+ btn.classList.add('active');
+ document.getElementById('pageTitle').textContent=btn.textContent.trim().replace(/^[⌂▦▤◎▥♙]+\s*/,'');
+}
+function addQuestion(){
+ let lesson=document.getElementById('qLesson').value;
+ let topic=document.getElementById('qTopic').value.trim();
+ let total=Number(document.getElementById('qTotal').value);
+ let correct=Number(document.getElementById('qCorrect').value);
+ let wrong=Number(document.getElementById('qWrong').value);
+ if(!topic||!total||correct+wrong>total||correct+wrong>total){
+  alert('Bilgileri kontrol et. Doğru ve yanlış toplamı çözülen soru sayısını aşamaz.');return;
+ }
+ questions.unshift({lesson,topic,total,correct,wrong,date:new Date().toLocaleDateString('tr-TR')});
+ save('me_questions',questions);
+ document.getElementById('qTopic').value='';
+ document.getElementById('qTotal').value='';
+ document.getElementById('qCorrect').value='';
+ document.getElementById('qWrong').value='';
+ render();
+}
+function addSchedule(){
+ let item={day:document.getElementById('day').value,lesson:document.getElementById('lesson').value.trim(),hour:document.getElementById('hour').value,topic:document.getElementById('topic').value.trim()};
+ if(!item.lesson||!item.hour||!item.topic){alert('Lütfen tüm alanları doldur.');return}
+ schedules.push(item);save('me_schedules',schedules);
+ document.getElementById('lesson').value='';
+ document.getElementById('hour').value='';
+ document.getElementById('topic').value='';
+ render();
+}
+function removeItem(type,index){
+ if(type==='q')questions.splice(index,1);else schedules.splice(index,1);
+ save(type==='q'?'me_questions':'me_schedules',type==='q'?questions:schedules);
+ render();
+}
+function saveGoal(){
+ let val=Number(document.getElementById('goalInput').value);
+ if(val<1){alert('Geçerli bir hedef gir.');return}
+ goal=val;save('me_goal',goal);render();
+ alert('Günlük hedefin kaydedildi!');
+}
+schedules.sort((a,b) => {
+ const days = ['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+ return days.indexOf(a.day) - days.indexOf(b.day);
+});
+function render(){
+ let t=questions.reduce((s,q)=>s+q.total,0);
+ let c=questions.reduce((s,q)=>s+q.correct,0);
+ let w=questions.reduce((s,q)=>s+q.wrong,0);
+ document.getElementById('total').textContent=t;
+ document.getElementById('correct').textContent=c;
+ document.getElementById('wrong').textContent=w;
+ document.getElementById('goalCount').textContent=goal;
+ document.getElementById('statTotal').textContent=t;
+ document.getElementById('statCorrect').textContent=c;
+ document.getElementById('statWrong').textContent=w;
+ document.getElementById('rate').textContent='%'+(t?Math.round(c/t*100):0);
+ document.getElementById('goalInput').value=goal;
+ let html=questions.map((q,i)=>`<div class="task"><span><b>${q.lesson}</b> · ${q.topic}<br><small>${q.date} · ${q.total} soru · ${q.correct} doğru · ${q.wrong} yanlış</small></span><button onclick="removeItem('q',${i})">Sil</button></div>`).join('');
+ document.getElementById('questionList').innerHTML=html||'<div class="empty">Henüz kayıt bulunmuyor.</div>';
+ document.getElementById('recent').innerHTML=questions.slice(0,3).map(q=>`<div class="task"><span>${q.lesson} – ${q.topic}</span><b>${q.total} soru</b></div>`).join('')||'<div class="empty">Henüz çalışma kaydı yok.</div>';
+let dayOrder=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+let scheduleHtml=dayOrder.map(day=>{
+ let items=schedules.map((s,i)=>({s,i})).filter(x=>x.s.day===day);
+ if(!items.length)return '';
+ return `<div><h3>${day}</h3>${items.map(({s,i})=>`<div class="task"><span><b>${s.hour}</b><br>${s.lesson} – ${s.topic}</span><button onclick="removeItem('s',${i})">Sil</button></div>`).join('')}</div>`;
+}).join('');
+document.getElementById('scheduleList').innerHTML=scheduleHtml||'<div class="empty">Henüz program eklenmedi.</div>';
+ let subjects={};
+ questions.forEach(q=>subjects[q.lesson]=(subjects[q.lesson]||0)+q.total);
+ document.getElementById('subjectStats').innerHTML=Object.entries(subjects).map(([name,count])=>`<div class="task"><span>${name}</span><b>${count} soru</b></div>`).join('')||'<div class="empty">İstatistikler için önce soru kaydet.</div>';
+}
+render();
+const hedef = document.querySelector('.panel input');
+
+hedef.value = localStorage.getItem('gunlukHedef') || '';
+
+hedef.addEventListener('input', function() {
+  localStorage.setItem('gunlukHedef', hedef.value);
+});
+const tamam = document.getElementById('hedefTamam');
+
+tamam.checked = localStorage.getItem('hedefTamamlandi') === 'true';
+
+tamam.addEventListener('change', function() {
+  localStorage.setItem('hedefTamamlandi', tamam.checked);
+});
+</script>
+</body>
+</html>
